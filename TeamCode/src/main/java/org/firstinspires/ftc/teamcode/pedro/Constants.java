@@ -42,13 +42,13 @@ public class Constants {
     });
 
     public static ForesightConfig foresightConfig = new ForesightConfig(c -> {
-        Controller primaryTransationalForward = Controller.proportional(0.0);
-        Controller secondaryTransationalForward = Controller.proportional(0.0);
-        Controller primaryTransationalLateral = Controller.proportional(0.0);
-        Controller secondaryTransationalLateral = Controller.proportional(0.0);
+        Controller primaryTranslationalForward = Controller.proportional(0.0);
+        Controller secondaryTranslationalForward = Controller.proportional(0.0);
+        Controller primaryTranslationalLateral = Controller.proportional(0.0);
+        Controller secondaryTranslationalLateral = Controller.proportional(0.0);
 
-        c.forwardTranslational.set(Controller.piecewise(secondaryTransationalForward).put(0.0, primaryTransationalForward));
-        c.strafeTranslational.set(Controller.piecewise(secondaryTransationalLateral).put(0.0, primaryTransationalLateral));
+        c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(0.0, primaryTranslationalForward));
+        c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(0.0, primaryTranslationalLateral));
 
         c.coast.set(Controller.proportionalFeedforward(0.0));
         c.brake.set(Controller.proportionalFeedforward(0.0));
