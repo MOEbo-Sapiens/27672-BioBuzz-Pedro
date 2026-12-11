@@ -20,56 +20,56 @@ import org.firstinspires.ftc.teamcode.pedro.procedures.ForesightTuner;
 public class Constants {
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
         c.frontLeftName.set("frontLeftMotor");
-        c.backLeftName.set("backLeftMotor");
         c.frontRightName.set("frontRightMotor");
+        c.backLeftName.set("backLeftMotor");
         c.backRightName.set("backRightMotor");
-
         c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
-        c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
         c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
+        c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
         c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
     });
 
-    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
-       c.name.set("pinpoint");
-       c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-       c.xPodOffset.set(0.0);
-       c.yPodOffset.set(0.0);
-       c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-       c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-       c.globalDistanceUnit.set(DistanceUnit.INCH);
-       c.offsetUnits.set(DistanceUnit.INCH);
-    });
-
-    public static ForesightConfig foresightConfig = new ForesightConfig(c -> {
-        Controller primaryTranslationalForward = Controller.proportional(0.0);
-        Controller secondaryTranslationalForward = Controller.proportional(0.0);
-        Controller primaryTranslationalLateral = Controller.proportional(0.0);
-        Controller secondaryTranslationalLateral = Controller.proportional(0.0);
-
-        c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(0.0, primaryTranslationalForward));
-        c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(0.0, primaryTranslationalLateral));
-
-        c.coast.set(Controller.proportionalFeedforward(0.0));
-        c.brake.set(Controller.proportionalFeedforward(0.0));
-
-        c.headingFeedback.set(Controller.proportional(0.0));
-        c.headingBrakeCoefficients.set(Vector2D.cartesian(0.0, 0.0));
-
-        c.linearBrakeCoefficients.set(Matrix.diag(0.0, 0.0));
-        c.quadraticBrakeCoefficients.set(Matrix.diag(0.0, 0.0));
-
-        c.maxAchievableForwardVelocity.set(0.0);
-        c.maxAchievableStrafeVelocity.set(0.0);
-        c.naturalForwardDeceleration.set(0.0);
-        c.naturalStrafeDeceleration.set(0.5);
-    });
-
-    public static Follower create(HardwareMap h) {
-        return new Follower(
-                new PinpointLocalizer(h, localizerConfig),
-                new Mecanum(h, drivetrainConfig),
-                new Foresight(foresightConfig)
-        );
-    }
+//
+//    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
+//       c.name.set("pinpoint");
+//       c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+//       c.xPodOffset.set(0.0);
+//       c.yPodOffset.set(0.0);
+//       c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+//       c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+//       c.globalDistanceUnit.set(DistanceUnit.INCH);
+//       c.offsetUnits.set(DistanceUnit.INCH);
+//    });
+//
+//    public static ForesightConfig foresightConfig = new ForesightConfig(c -> {
+//        Controller primaryTranslationalForward = Controller.proportional(0.0);
+//        Controller secondaryTranslationalForward = Controller.proportional(0.0);
+//        Controller primaryTranslationalLateral = Controller.proportional(0.0);
+//        Controller secondaryTranslationalLateral = Controller.proportional(0.0);
+//
+//        c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(0.0, primaryTranslationalForward));
+//        c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(0.0, primaryTranslationalLateral));
+//
+//        c.coast.set(Controller.proportionalFeedforward(0.0));
+//        c.brake.set(Controller.proportionalFeedforward(0.0));
+//
+//        c.headingFeedback.set(Controller.proportional(0.0));
+//        c.headingBrakeCoefficients.set(Vector2D.cartesian(0.0, 0.0));
+//
+//        c.linearBrakeCoefficients.set(Matrix.diag(0.0, 0.0));
+//        c.quadraticBrakeCoefficients.set(Matrix.diag(0.0, 0.0));
+//
+//        c.maxAchievableForwardVelocity.set(0.0);
+//        c.maxAchievableStrafeVelocity.set(0.0);
+//        c.naturalForwardDeceleration.set(0.0);
+//        c.naturalStrafeDeceleration.set(0.5);
+//    });
+//
+//    public static Follower create(HardwareMap h) {
+//        return new Follower(
+//                new PinpointLocalizer(h, localizerConfig),
+//                new Mecanum(h, drivetrainConfig),
+//                new Foresight(foresightConfig)
+//        );
+//    }
 }
