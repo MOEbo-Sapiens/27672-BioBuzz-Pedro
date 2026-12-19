@@ -11,6 +11,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.ManualDrive;
 
 @TeleOp(name = "TeleOpMode", group = "TeleOp")
 public class TeleOpMode extends OpMode {
@@ -90,6 +92,7 @@ public class TeleOpMode extends OpMode {
             flowerServo.setPosition(.15);
         }
 
+        //change set power to constant stored in variable maybe
         if (gamepad1.right_trigger > 0) {
             intake1.setPower(gamepad1.right_trigger);
             intake2.setPower(0);
@@ -131,6 +134,7 @@ public class TeleOpMode extends OpMode {
 
         if (gamepad1.b) {
             shooter.setPower(shooterPower);
+            intake2.setPower(1);
         }
         if (gamepad1.left_bumper) {
             stopperServo.setPosition(.52);
