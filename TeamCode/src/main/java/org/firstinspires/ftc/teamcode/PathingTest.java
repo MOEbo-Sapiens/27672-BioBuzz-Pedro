@@ -26,16 +26,16 @@ public class PathingTest extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(132.7027, 9.171, 90);
-    private final Pose gotoShootingSpot = poseFactory.of(82.3483, 9.8469, 90);
-    private final Pose gotoShootingSpotControl1 = poseFactory.of(105.3838, 45.9942, 0);
-    private final Pose parkStart = poseFactory.of(82.3483, 9.8469, 90);
-    private final Pose park = poseFactory.of(133.8906, 37.5418, 90);
+    private final Pose shooting = poseFactory.of(82.5, 10, 90);
+    private final Pose shootingControl1 = poseFactory.of(105, 45, 0);
+    private final Pose parkingStart = poseFactory.of(82.5, 10, 90);
+    private final Pose parking = poseFactory.of(133, 35, 90);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, gotoShootingSpot()),
-                follow(follower, park())
+                follow(follower, shooting()),
+                follow(follower, parking())
         );
     }
 
@@ -66,11 +66,11 @@ public class PathingTest extends LinearOpMode {
         }
     }
 
-    public Path gotoShootingSpot() {
-        return Paths.curve(start, gotoShootingSpotControl1, gotoShootingSpot).linear(start, gotoShootingSpot);
+    public Path shooting() {
+        return Paths.curve(start, shootingControl1, shooting).linear(start, shooting);
     }
 
-    public Path park() {
-        return Paths.line(parkStart, park).linear(parkStart, park);
+    public Path parking() {
+        return Paths.line(parkingStart, parking).linear(parkingStart, parking);
     }
 }
