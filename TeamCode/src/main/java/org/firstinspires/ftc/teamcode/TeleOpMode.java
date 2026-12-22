@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes;
+package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -11,8 +11,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-@TeleOp(name = "27672_BioBuzz_TeleOp", group = "TeleOp")
-public class MainTeleOp extends OpMode {
+@TeleOp(name = "27672 BioBuzz TeleOp", group = "TeleOp")
+public class TeleOpMode extends OpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
 

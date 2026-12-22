@@ -5,7 +5,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -16,8 +15,8 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Autonomous(name = "27672_BioBuzz_Auto", group = "Autonomous")
-public class PathingTest extends LinearOpMode {
+@Autonomous(name = "27672 BioBuzz Auto", group = "Autonomous")
+public class AutoMode extends LinearOpMode {
     private Follower follower;
     private AutoPaths paths;
 
@@ -27,24 +26,34 @@ public class PathingTest extends LinearOpMode {
     double intakePower = 1;
     double rampIntakePower = 1;
 
-    private Command shooterOn = instant(() -> flywheelMotor.setPower(flywheelPower));
-    private Command shooterOff = instant(() -> flywheelMotor.setPower(0));
+    private final Command shooterOn = instant(() -> flywheelMotor.setPower(flywheelPower));
+    private final Command shooterOff = instant(() -> flywheelMotor.setPower(0));
 
-    private Command intakeOn = instant(() -> intakeMotor.setPower(intakePower));
-    private Command intakeOff = instant(() -> intakeMotor.setPower(0));
+    private final Command intakeOn = instant(() -> intakeMotor.setPower(intakePower));
+    private final Command intakeOff = instant(() -> intakeMotor.setPower(0));
 
-    private Command rampIntakeOn = instant(() -> rampIntakeMotor.setPower(rampIntakePower));
-    private Command rampIntakeOff = instant(() -> rampIntakeMotor.setPower(0));
+    private final Command rampIntakeOn = instant(() -> rampIntakeMotor.setPower(rampIntakePower));
+    private final Command rampIntakeOff = instant(() -> rampIntakeMotor.setPower(0));
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, paths.shooting()),
+                follow(follower, paths.shootPreloads()),
                 rampIntakeOn,
                 shooterOn,
                 waitMs(2000),
                 rampIntakeOff,
                 shooterOff,
-                follow(follower, paths.parking())
+                follow(follower, paths.collectGardenBalls()),
+                intakeOn,
+                waitMs(2000),
+                intakeOff,
+                follow(follower, paths.shootGardenBalls()),
+                rampIntakeOn,
+                shooterOn,
+                waitMs(2000),
+                rampIntakeOff,
+                shooterOff,
+                follow(follower, paths.park())
         );
     }
 
