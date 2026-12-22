@@ -1,4 +1,4 @@
-# Hardware Map: Names, Direction, Port Number
+# Hardware Map: Names, Direction, Port Numbers
 
 ## Direction
 
@@ -6,6 +6,8 @@
 - **frontRightMotor:** Forward
 - **backLeftMotor:** Forward
 - **backRightMotor:** Reverse
+
+---
 
 ## Ports
 

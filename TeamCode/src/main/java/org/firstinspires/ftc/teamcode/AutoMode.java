@@ -17,6 +17,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 @Autonomous(name = "27672 BioBuzz Auto", group = "Autonomous")
 public class AutoMode extends LinearOpMode {
+    /* -------------------- SETUP -------------------- */
     private Follower follower;
     private AutoPaths paths;
 
@@ -26,6 +27,7 @@ public class AutoMode extends LinearOpMode {
     double intakePower = 1;
     double rampIntakePower = 1;
 
+    /* -------------------- AUTONOMOUS COMMANDS -------------------- */
     private final Command shooterOn = instant(() -> flywheelMotor.setPower(flywheelPower));
     private final Command shooterOff = instant(() -> flywheelMotor.setPower(0));
 
@@ -35,6 +37,7 @@ public class AutoMode extends LinearOpMode {
     private final Command rampIntakeOn = instant(() -> rampIntakeMotor.setPower(rampIntakePower));
     private final Command rampIntakeOff = instant(() -> rampIntakeMotor.setPower(0));
 
+    /* -------------------- AUTONOMOUS SEQUENCE -------------------- */
     private Command autoRoutine() {
         return sequential(
                 follow(follower, paths.shootPreloads()),
@@ -59,7 +62,7 @@ public class AutoMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        /* -------------------- SETUP -------------------- */
+        /* -------------------- INITIALIZATION -------------------- */
         Scheduler.reset();
 
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
@@ -82,6 +85,7 @@ public class AutoMode extends LinearOpMode {
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
+            /* -------------------- PERFORM AUTONOMOUS SEQUENCE -------------------- */
             follower.update();
             Scheduler.execute();
 
