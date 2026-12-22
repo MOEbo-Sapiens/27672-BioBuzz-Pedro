@@ -17,7 +17,7 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-@Autonomous(name = "27672 BioBuzz Auto - Blue Team, Basket Facing Down", group = "Autonomous")
+@Autonomous(name = "27672 BioBuzz Auto - Blue Team, Basket Facing Down", group = "Autonomous: Blue")
 public class BlueDown_AutoMode extends LinearOpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;

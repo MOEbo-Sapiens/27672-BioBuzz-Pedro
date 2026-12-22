@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.auto.paths.RedAutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "27672 BioBuzz Auto - Red Team, Basket Facing Down", group = "Autonomous")
+@Autonomous(name = "27672 BioBuzz Auto - Red Team, Basket Facing Down", group = "Autonomous: Red")
 public class RedDown_AutoMode extends LinearOpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
