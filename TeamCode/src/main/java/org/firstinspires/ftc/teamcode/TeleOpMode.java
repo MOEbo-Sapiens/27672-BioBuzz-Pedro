@@ -19,7 +19,8 @@ public class TeleOpMode extends OpMode {
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
     final double flywheelPower = 0.55;
-    final double intakePower = 0.75;
+    final double intakePower = 0.65;
+    final double outtakePower = -1;
     final double rampIntakePower = 1;
 
 
@@ -71,7 +72,7 @@ public class TeleOpMode extends OpMode {
             currentRampIntakePower = 0;
 
         } else if (gamepad1.left_trigger_pressed) {
-            currentIntakePower = -intakePower;
+            currentIntakePower = outtakePower;
             currentRampIntakePower = -rampIntakePower;
         }
 
