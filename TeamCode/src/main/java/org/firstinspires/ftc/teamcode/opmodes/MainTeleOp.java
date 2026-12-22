@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -12,22 +12,17 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @TeleOp(name = "27672_BioBuzz_TeleOp", group = "TeleOp")
-public class MainTeleOp extends LinearOpMode {
+public class MainTeleOp extends OpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    /* -------------------- CONSTANTS -------------------- */
-    int shooterVelocity = -100;
-    double shooterPower = -0.55;
+    double flywheelPower = -0.55;
 
-    long shooterTimeStamp = 0;
-
-    boolean isShooting = false;
 
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void init() {
         /* -------------------- HARDWARE MAP -------------------- */
         follower = Constants.create(hardwareMap);
 
@@ -37,27 +32,57 @@ public class MainTeleOp extends LinearOpMode {
 
         rampIntakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+    }
 
-        waitForStart();
-        if (isStopRequested()) return;
+    @Override
+    public void start() {
+        /* -------------------- CONSTANT SHOOTER -------------------- */
+        flywheelMotor.setPower(flywheelPower);
+    }
 
-        while (opModeIsActive()) {
-            /* -------------------- CONSTANT SHOOTER -------------------- */
-            flywheelMotor.setPower(shooterPower);
+    @Override
+    public void loop() {
+        /* -------------------- ROBOT CONTROLS -------------------- */
+        double forward = -gamepad1.left_stick_y;
+        double lateral = -gamepad1.left_stick_x;
+        double turn = -gamepad1.right_stick_x;
 
-            /* --------------------  */
-            follower.manual(
-                    -gamepad1.left_stick_y,
-                    -gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x
-            );
-            follower.update();
-            Pose robotPose = follower.pose();
-            telemetry.addData("Velocity", flywheelMotor.getVelocity());
-            telemetry.addData("Robot X", robotPose.x());
-            telemetry.addData("Robot Y", robotPose.y());
-            telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+        follower.manual(forward, lateral, turn);
+        follower.update();
+
+        /* -------------------- ROBOT TRACKING -------------------- */
+        Pose robotPose = follower.pose();
+
+        telemetry.addData("Velocity", flywheelMotor.getVelocity());
+        telemetry.addData("Robot X", robotPose.x());
+        telemetry.addData("Robot Y", robotPose.y());
+        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+
+        /* -------------------- INTAKE/RAMP -------------------- */
+        double intakePower = 0.0;
+        double rampIntakePower = 0.0;
+
+        if (gamepad1.right_trigger_pressed) {
+            intakePower = 1;
+            rampIntakePower = 0;
+
+        } else if (gamepad1.left_trigger_pressed) {
+            intakePower = -1;
+            rampIntakePower = -1;
         }
 
+        if (gamepad1.right_bumper) {
+            rampIntakePower = 1;
+        }
+
+        intakeMotor.setPower(intakePower);
+        rampIntakeMotor.setPower(rampIntakePower);
+
+        /* -------------------- QUIT/RESTART FLYWHEEL -------------------- */
+        if (gamepad1.a) {
+            flywheelMotor.setPower(0);
+        } else if (gamepad1.b) {
+            flywheelMotor.setPower(flywheelPower);
+        }
     }
 }
