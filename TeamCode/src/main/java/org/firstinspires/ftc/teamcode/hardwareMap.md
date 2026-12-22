@@ -6,6 +6,9 @@
 - **frontRightMotor:** Forward
 - **backLeftMotor:** Forward
 - **backRightMotor:** Reverse
+- **intakeMotor:** Forward
+- **flywheelMotor:** Reverse
+- **rampIntakeMotor:** Forward
 
 ---
 

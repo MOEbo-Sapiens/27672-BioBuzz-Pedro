@@ -23,7 +23,7 @@ public class AutoMode extends LinearOpMode {
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    double flywheelPower = -0.55;
+    double flywheelPower = 0.55;
     double intakePower = 1;
     double rampIntakePower = 1;
 
@@ -62,7 +62,7 @@ public class AutoMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        /* -------------------- INITIALIZATION -------------------- */
+        /* -------------------- HARDWARE MAP -------------------- */
         Scheduler.reset();
 
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
@@ -72,7 +72,11 @@ public class AutoMode extends LinearOpMode {
         rampIntakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        flywheelMotor.setDirection(DcMotor.Direction.REVERSE);
+
         follower = Constants.create(hardwareMap);
+
+        /* -------------------- INITIALIZATION -------------------- */
         paths = new AutoPaths();
         follower.setPose(paths.startPose());
         follower.update();

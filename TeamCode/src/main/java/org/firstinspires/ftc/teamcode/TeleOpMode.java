@@ -18,7 +18,7 @@ public class TeleOpMode extends OpMode {
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    double flywheelPower = -0.55;
+    double flywheelPower = 0.55;
 
 
     @Override
@@ -32,6 +32,8 @@ public class TeleOpMode extends OpMode {
 
         rampIntakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        flywheelMotor.setDirection(DcMotor.Direction.REVERSE);
     }
 
     @Override
