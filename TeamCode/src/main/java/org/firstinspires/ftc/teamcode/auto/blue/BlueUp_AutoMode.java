@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.auto.paths.BlueAutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "27672 BioBuzz Auto - Blue Team, Basket Facing Up", group = "Autonomous: Blue")
+@Autonomous(name = "Blue Team, Basket Facing Up", group = "27672 BioBuzz Auto: Blue")
 public class BlueUp_AutoMode extends LinearOpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;

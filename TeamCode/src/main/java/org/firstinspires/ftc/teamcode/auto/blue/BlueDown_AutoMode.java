@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode.auto.blue;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.pedropathing.follower.Follower;
-
-import org.firstinspires.ftc.teamcode.auto.paths.BlueAutoPaths;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -12,12 +14,10 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.ivy.groups.Groups.*;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import org.firstinspires.ftc.teamcode.auto.paths.BlueAutoPaths;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "27672 BioBuzz Auto - Blue Team, Basket Facing Down", group = "Autonomous: Blue")
+@Autonomous(name = "Blue Team, Basket Facing Down", group = "27672 BioBuzz Auto: Blue")
 public class BlueDown_AutoMode extends LinearOpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
