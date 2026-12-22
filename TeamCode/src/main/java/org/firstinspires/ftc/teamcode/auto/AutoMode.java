@@ -1,6 +1,8 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.follower.Follower;
+
+import org.firstinspires.ftc.teamcode.auto.AutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import com.pedropathing.ivy.Command;
@@ -23,9 +25,9 @@ public class AutoMode extends LinearOpMode {
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    double flywheelPower = 0.55;
-    double intakePower = 1;
-    double rampIntakePower = 1;
+    final double flywheelPower = 0.55;
+    final double intakePower = 0.65;
+    final double rampIntakePower = 1;
 
     /* -------------------- AUTONOMOUS COMMANDS -------------------- */
     private final Command shooterOn = instant(() -> flywheelMotor.setPower(flywheelPower));
