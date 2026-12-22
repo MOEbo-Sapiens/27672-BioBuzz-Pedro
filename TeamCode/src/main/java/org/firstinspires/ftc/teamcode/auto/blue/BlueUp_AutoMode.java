@@ -1,10 +1,12 @@
-package org.firstinspires.ftc.teamcode.auto;
+package org.firstinspires.ftc.teamcode.auto.blue;
+
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.follower.Follower;
-
-import org.firstinspires.ftc.teamcode.auto.AutoPaths;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -12,16 +14,14 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.ivy.groups.Groups.*;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import org.firstinspires.ftc.teamcode.auto.paths.BlueAutoPaths;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "27672 BioBuzz Auto", group = "Autonomous")
-public class AutoMode extends LinearOpMode {
+@Autonomous(name = "27672 BioBuzz Auto - Blue Team, Basket Facing Up", group = "Autonomous")
+public class BlueUp_AutoMode extends LinearOpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
-    private AutoPaths paths;
+    private BlueAutoPaths paths;
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
@@ -44,7 +44,7 @@ public class AutoMode extends LinearOpMode {
     /* -------------------- AUTONOMOUS SEQUENCE -------------------- */
     private Command autoRoutine() {
         return sequential(
-                follow(follower, paths.shootPreloads()),
+                follow(follower, paths.shootPreloads_blueUp()),
                 rampIntakeOn,
                 shooterOn,
                 pause,
@@ -81,8 +81,8 @@ public class AutoMode extends LinearOpMode {
         follower = Constants.create(hardwareMap);
 
         /* -------------------- INITIALIZATION -------------------- */
-        paths = new AutoPaths();
-        follower.setPose(paths.startPose());
+        paths = new BlueAutoPaths();
+        follower.setPose(paths.getStartPose_blueUp());
         follower.update();
 
         telemetry.addLine("Ready");
