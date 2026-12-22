@@ -1,76 +1,84 @@
 package org.firstinspires.ftc.teamcode;
 
-import static com.pedropathing.api.Paths.*;
-import com.pedropathing.api.Paths;
-
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Pathing Test", group = "Autonomous")
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.*;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+@Autonomous(name = "27672_BioBuzz_Auto", group = "Autonomous")
 public class PathingTest extends LinearOpMode {
-
     private Follower follower;
+    private AutoPaths paths;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    private final Pose start = poseFactory.of(132.7027, 9.171, 90);
-    private final Pose shooting = poseFactory.of(82.5, 10, 90);
-    private final Pose shootingControl1 = poseFactory.of(105, 45, 0);
-    private final Pose parkingStart = poseFactory.of(82.5, 10, 90);
-    private final Pose parking = poseFactory.of(133, 35, 90);
+    double flywheelPower = -0.55;
+    double intakePower = 1;
+    double rampIntakePower = 1;
 
-    // Autonomous routine
-    public Command autoRoutine() {
+    private Command shooterOn = instant(() -> flywheelMotor.setPower(flywheelPower));
+    private Command shooterOff = instant(() -> flywheelMotor.setPower(0));
+
+    private Command intakeOn = instant(() -> intakeMotor.setPower(intakePower));
+    private Command intakeOff = instant(() -> intakeMotor.setPower(0));
+
+    private Command rampIntakeOn = instant(() -> rampIntakeMotor.setPower(rampIntakePower));
+    private Command rampIntakeOff = instant(() -> rampIntakeMotor.setPower(0));
+
+    private Command autoRoutine() {
         return sequential(
-                follow(follower, shooting()),
-                follow(follower, parking())
+                follow(follower, paths.shooting()),
+                rampIntakeOn,
+                shooterOn,
+                waitMs(2000),
+                rampIntakeOff,
+                shooterOff,
+                follow(follower, paths.parking())
         );
     }
 
     @Override
     public void runOpMode() {
+        /* -------------------- SETUP -------------------- */
         Scheduler.reset();
+
+        intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
+        rampIntakeMotor = hardwareMap.get(DcMotorEx.class, "rampIntakeMotor");
+        flywheelMotor = hardwareMap.get(DcMotorEx.class, "flywheelMotor");
+
+        rampIntakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         follower = Constants.create(hardwareMap);
-        follower.setPose(start);
+        paths = new AutoPaths();
+        follower.setPose(paths.startPose());
         follower.update();
 
+        telemetry.addLine("Ready");
+        telemetry.update();
+
         waitForStart();
+
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
 
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
+            telemetry.addData("Robot X", follower.pose().x());
+            telemetry.addData("Robot Y", follower.pose().y());
             telemetry.update();
         }
-    }
-
-    public Path shooting() {
-        return Paths.curve(start, shootingControl1, shooting).linear(start, shooting);
-    }
-
-    public Path parking() {
-        return Paths.line(parkingStart, parking).linear(parkingStart, parking);
     }
 }
