@@ -37,23 +37,25 @@ public class AutoMode extends LinearOpMode {
     private final Command rampIntakeOn = instant(() -> rampIntakeMotor.setPower(rampIntakePower));
     private final Command rampIntakeOff = instant(() -> rampIntakeMotor.setPower(0));
 
+    private final Command pause = instant(() -> waitMs(2000));
+
     /* -------------------- AUTONOMOUS SEQUENCE -------------------- */
     private Command autoRoutine() {
         return sequential(
                 follow(follower, paths.shootPreloads()),
                 rampIntakeOn,
                 shooterOn,
-                waitMs(2000),
+                pause,
                 rampIntakeOff,
                 shooterOff,
                 follow(follower, paths.collectGardenBalls()),
                 intakeOn,
-                waitMs(2000),
+                pause,
                 intakeOff,
                 follow(follower, paths.shootGardenBalls()),
                 rampIntakeOn,
                 shooterOn,
-                waitMs(2000),
+                pause,
                 rampIntakeOff,
                 shooterOff,
                 follow(follower, paths.park())

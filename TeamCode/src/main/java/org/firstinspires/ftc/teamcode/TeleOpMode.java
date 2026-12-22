@@ -18,7 +18,9 @@ public class TeleOpMode extends OpMode {
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    double flywheelPower = 0.55;
+    final double flywheelPower = 0.55;
+    final double intakePower = 0.75;
+    final double rampIntakePower = 1;
 
 
     @Override
@@ -61,28 +63,29 @@ public class TeleOpMode extends OpMode {
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
 
         /* -------------------- INTAKE/RAMP -------------------- */
-        double intakePower = 0.0;
-        double rampIntakePower = 0.0;
+        double currentIntakePower = 0.0;
+        double currentRampIntakePower = 0.0;
 
         if (gamepad1.right_trigger_pressed) {
-            intakePower = 1;
-            rampIntakePower = 0;
+            currentIntakePower = intakePower;
+            currentRampIntakePower = 0;
 
         } else if (gamepad1.left_trigger_pressed) {
-            intakePower = -1;
-            rampIntakePower = -1;
+            currentIntakePower = -intakePower;
+            currentRampIntakePower = -rampIntakePower;
         }
 
         if (gamepad1.right_bumper) {
-            rampIntakePower = 1;
+            currentRampIntakePower = rampIntakePower;
         }
 
-        intakeMotor.setPower(intakePower);
-        rampIntakeMotor.setPower(rampIntakePower);
+        intakeMotor.setPower(currentIntakePower);
+        rampIntakeMotor.setPower(currentRampIntakePower);
 
-        /* -------------------- QUIT/RESTART FLYWHEEL -------------------- */
+        /* -------------------- FORCE QUIT/RESTART FLYWHEEL -------------------- */
         if (gamepad1.a) {
             flywheelMotor.setPower(0);
+
         } else if (gamepad1.b) {
             flywheelMotor.setPower(flywheelPower);
         }
