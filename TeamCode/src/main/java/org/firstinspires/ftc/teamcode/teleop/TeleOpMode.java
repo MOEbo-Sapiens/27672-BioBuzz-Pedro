@@ -11,15 +11,15 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-@TeleOp(name = "27672 BioBuzz TeleOp", group = "TeleOp")
+@TeleOp(name = "27672 BioBuzz TeleOp", group = "27672 BioBuzz TeleOp")
 public class TeleOpMode extends OpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    final double flywheelPower = 0.55;
-    final double intakePower = 0.65;
+    final double flywheelPower = 0.6;
+    final double intakePower = 0.8;
     final double outtakePower = -1;
     final double rampIntakePower = 1;
 
