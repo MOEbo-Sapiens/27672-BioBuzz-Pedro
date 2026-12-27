@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.auto.paths.RedAutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Red Team, Basket Facing Up", group = "27672 BioBuzz Auto: Red")
+@Autonomous(name = "27672 BioBuzz Auto (Red Team, Basket Up)", group = "27672 BioBuzz Auto")
 public class RedUp_AutoMode extends LinearOpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
@@ -39,7 +39,7 @@ public class RedUp_AutoMode extends LinearOpMode {
     private final Command rampIntakeOn = instant(() -> rampIntakeMotor.setPower(rampIntakePower));
     private final Command rampIntakeOff = instant(() -> rampIntakeMotor.setPower(0));
 
-    private final Command pause = instant(() -> waitMs(2000));
+    private final Command pause = instant(() -> waitMs(2500));
 
     /* -------------------- AUTONOMOUS SEQUENCE -------------------- */
     private Command autoRoutine() {
@@ -54,6 +54,7 @@ public class RedUp_AutoMode extends LinearOpMode {
                 intakeOn,
                 pause,
                 intakeOff,
+                follow(follower, paths.moveToRotate()),
                 follow(follower, paths.shootGardenBalls()),
                 rampIntakeOn,
                 shooterOn,

@@ -9,22 +9,24 @@ import com.pedropathing.paths.Path;
 public class RedAutoPaths {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose redUpStart = poseFactory.of(9, 10, 270);
+    private final Pose redUpStart = poseFactory.of(58.5, 10, 270);
     private final Pose redDownStart = poseFactory.of(9, 133, 270);
 
-    private final Pose shootPreloads = poseFactory.of(58.5, 10, 270);
+    private final Pose shootPreloads = poseFactory.of(58.5, 12, 270);
     private final Pose shootPreloadsControl1 = poseFactory.of(10, 65, 0);
 
-    private final Pose collectGardenBallsStart = poseFactory.of(58.5, 10, 270);
-    private final Pose collectGardenBalls = poseFactory.of(7, 9, 270);
+    private final Pose collectGardenBallsStart = poseFactory.of(58.5, 12, 180);
+    private final Pose collectGardenBalls = poseFactory.of(9, 9, 180);
 
-    private final Pose shootGardenBallsStart = poseFactory.of(7, 9, 270);
-    private final Pose shootGardenBalls = poseFactory.of(58.5, 10, 270);
+    private final Pose moveToRotateStart = poseFactory.of(9, 9, 180);
+    private final Pose moveToRotate = poseFactory.of(14, 12, 180);
 
-    private final Pose parkStart = poseFactory.of(58.5, 10, 270);
+    private final Pose shootGardenBallsStart = poseFactory.of(14, 12, 270);
+    private final Pose shootGardenBalls = poseFactory.of(58.5, 12, 270);
+
+    private final Pose parkStart = poseFactory.of(58.5, 12, 270);
     private final Pose park = poseFactory.of(10, 115, 270);
     private final Pose parkControl1 = poseFactory.of(10, 65, 0);
-
 
     public Path shootPreloads_redUp() {
         return Paths.line(redUpStart, shootPreloads).linear(redUpStart, shootPreloads);
@@ -36,6 +38,10 @@ public class RedAutoPaths {
 
     public Path collectGardenBalls() {
         return Paths.line(collectGardenBallsStart, collectGardenBalls).linear(collectGardenBallsStart, collectGardenBalls);
+    }
+
+    public Path moveToRotate() {
+        return Paths.line(moveToRotateStart, moveToRotate).linear(moveToRotateStart, moveToRotate);
     }
 
     public Path shootGardenBalls() {

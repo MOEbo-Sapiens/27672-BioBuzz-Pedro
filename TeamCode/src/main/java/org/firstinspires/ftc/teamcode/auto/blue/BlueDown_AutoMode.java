@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.auto.paths.BlueAutoPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Blue Team, Basket Facing Down", group = "27672 BioBuzz Auto: Blue")
+@Autonomous(name = "27672 BioBuzz Auto (Blue Team, Basket Down)", group = "27672 BioBuzz Auto")
 public class BlueDown_AutoMode extends LinearOpMode {
     /* -------------------- SETUP -------------------- */
     private Follower follower;
@@ -54,6 +54,7 @@ public class BlueDown_AutoMode extends LinearOpMode {
                 intakeOn,
                 pause,
                 intakeOff,
+                follow(follower, paths.moveToRotate()),
                 follow(follower, paths.shootGardenBalls()),
                 rampIntakeOn,
                 shooterOn,
