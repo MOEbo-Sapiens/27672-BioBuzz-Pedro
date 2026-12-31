@@ -23,7 +23,6 @@ public class TeleOpMode extends OpMode {
     final double outtakePower = -1;
     final double rampIntakePower = 1;
 
-
     @Override
     public void init() {
         /* -------------------- HARDWARE MAP -------------------- */
