@@ -18,7 +18,7 @@ public class TeleOpMode extends OpMode {
 
     DcMotorEx intakeMotor, rampIntakeMotor, flywheelMotor;
 
-    final double flywheelPower = 0.6;
+    final double flywheelPower = 0.45;
     final double intakePower = 0.8;
     final double outtakePower = -1;
     final double rampIntakePower = 1;
